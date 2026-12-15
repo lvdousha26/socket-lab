@@ -48,7 +48,7 @@ int io_recv_all(socket_t fd, void *buf, size_t len)
     while (len > 0) {
         size_t got = 0;
         int rc = io_recv_some(fd, p, len, &got);
-        if (rc > 0) return 1;                   /* EOF before the buffer filled */
+        if (rc > 0) return p == buf ? 1 : -1;   /* EOF mid-record is truncation */
         if (rc < 0) return -1;
         if (got == 0) return -1;                /* EAGAIN without a select loop */
         p += got;
