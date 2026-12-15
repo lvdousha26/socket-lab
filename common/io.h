@@ -4,7 +4,8 @@
 #include "net.h"
 
 /* send()/recv() move fewer bytes than asked, all the time. These wrappers
-   loop. Return values: 0 = done, 1 = peer closed (recv only), -1 = error. */
+   loop. Return values: 0 = done, 1 = peer closed before any data (recv
+   only), -1 = error (including a partial read followed by EOF). */
 int io_send_all(socket_t fd, const void *buf, size_t len);
 int io_recv_all(socket_t fd, void *buf, size_t len);
 int io_recv_some(socket_t fd, void *buf, size_t len, size_t *got);

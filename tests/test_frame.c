@@ -136,6 +136,15 @@ static void test_eof_and_timeout(void)
     } else CHECK(0);
 
     if (make_pair(&c, &s) == 0) {
+        unsigned char header[FRAME_HEADER_LEN];
+        frame_encode(1, header);
+        CHECK(io_send_all(c, header, sizeof header - 1) == 0);
+        net_close(c);
+        CHECK(frame_recv(s, buf, sizeof buf, &got, 2000) == FRAME_ERR);
+        net_close(s);
+    } else CHECK(0);
+
+    if (make_pair(&c, &s) == 0) {
         CHECK(frame_recv(s, buf, sizeof buf, &got, 100) == FRAME_TIMEOUT);
         net_close(c);
         net_close(s);
